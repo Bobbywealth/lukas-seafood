@@ -870,3 +870,32 @@ footer a:hover { color: var(--brass-2); border-color: var(--brass-2); }
   .js .reveal { opacity: 1; transform: none; transition: none; }
   .menu-card img, .gallery-grid img { transition: none; }
 }
+
+/* ============================================================
+   Mobile performance + safe-area pass (2026-11-24)
+
+   1. The sticky header and the fixed bottom bar both blurred the
+      page behind them on every scroll frame. On a phone that is a
+      re-blur of the viewport per frame, which is the most expensive
+      thing on a long page. The design is warm paper, so a solid bar
+      looks the same and costs nothing.
+   2. Nothing on the site respected env(safe-area-inset-bottom), so
+      the fixed bottom bar sat under the iPhone home indicator and
+      the page content could hide behind it.
+   ============================================================ */
+@media (max-width: 900px) {
+  .header {
+    background: rgba(251, 247, 240, .97);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+  .mobile-actions {
+    background: var(--paper);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  body {
+    padding-bottom: calc(58px + env(safe-area-inset-bottom, 0px));
+  }
+}
